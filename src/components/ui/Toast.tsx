@@ -16,7 +16,7 @@ export function Toast() {
           exit={{ opacity: 0, y: 16 }}
           className="fixed bottom-5 right-5 z-50 bg-[#0B1F3A] text-white px-4 py-3 rounded-xl shadow-lg border border-white/10 flex items-center gap-2.5 text-sm font-medium"
         >
-          <CheckCircle2 className="w-4 h-4 text-indigo-400 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
           <span>{toastMessage}</span>
         </motion.div>
       )}

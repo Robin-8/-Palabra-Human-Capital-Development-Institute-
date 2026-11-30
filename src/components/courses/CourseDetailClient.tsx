@@ -58,7 +58,7 @@ export function CourseDetailClient({ course }: { course: Course }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#4F46E5] text-white">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#23ACE0] text-white">
                   {course.category}
                 </span>
                 <span className="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200">
@@ -80,15 +80,15 @@ export function CourseDetailClient({ course }: { course: Course }) {
                   <strong className="text-white">{course.rating}</strong> rating
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-indigo-300" />
+                  <Users className="w-4 h-4 text-sky-300" />
                   {course.studentsCount.toLocaleString()} students
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-indigo-300" />
+                  <BookOpen className="w-4 h-4 text-sky-300" />
                   {course.lessons} lessons
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-indigo-300" />
+                  <Clock className="w-4 h-4 text-sky-300" />
                   {course.duration}
                 </span>
               </div>
@@ -111,7 +111,7 @@ export function CourseDetailClient({ course }: { course: Course }) {
                   className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[#0B1F3A]/35 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-white/95 text-[#4F46E5] flex items-center justify-center shadow-lg">
+                  <div className="w-14 h-14 rounded-full bg-white/95 text-[#23ACE0] flex items-center justify-center shadow-lg">
                     <PlayCircle className="w-7 h-7" />
                   </div>
                 </div>
@@ -132,19 +132,19 @@ export function CourseDetailClient({ course }: { course: Course }) {
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700">
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#23ACE0] shrink-0 mt-0.5" />
                   <span>Step-by-step practical implementation frameworks</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#23ACE0] shrink-0 mt-0.5" />
                   <span>Self-paced HD video lessons with lifetime access</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#23ACE0] shrink-0 mt-0.5" />
                   <span>Progress tracking inside your Member Dashboard</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#23ACE0] shrink-0 mt-0.5" />
                   <span>Verified Certificate of Completion</span>
                 </div>
               </div>
@@ -185,7 +185,7 @@ export function CourseDetailClient({ course }: { course: Course }) {
                               key={lesson}
                               className="py-2.5 flex items-center gap-3 text-sm text-slate-600"
                             >
-                              <PlayCircle className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                              <PlayCircle className="w-4 h-4 text-[#23ACE0] shrink-0" />
                               <span>{lesson}</span>
                             </div>
                           ))}
@@ -222,7 +222,7 @@ export function CourseDetailClient({ course }: { course: Course }) {
                     meta: `${course.lessons} lessons · ${course.duration}`,
                   })
                 }
-                className="w-full py-3 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Enroll Now — Add to Cart
@@ -232,7 +232,7 @@ export function CourseDetailClient({ course }: { course: Course }) {
                 onClick={() => toggleWishlist(course.id, course.title)}
                 className={`w-full py-2.5 px-4 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   wishlisted
-                    ? "border-indigo-200 bg-indigo-50 text-[#4F46E5]"
+                    ? "border-sky-200 bg-sky-50 text-[#23ACE0]"
                     : "border-slate-200 hover:bg-slate-50 text-[#0B1F3A]"
                 }`}
               >
@@ -245,22 +245,22 @@ export function CourseDetailClient({ course }: { course: Course }) {
 
             <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-600">
               <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#4F46E5]" />
+                <BookOpen className="w-4 h-4 text-[#23ACE0]" />
                 <span>{course.lessons} on-demand video lessons</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#4F46E5]" />
+                <Clock className="w-4 h-4 text-[#23ACE0]" />
                 <span>{course.duration} total runtime</span>
               </div>
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-[#4F46E5]" />
+                <Award className="w-4 h-4 text-[#23ACE0]" />
                 <span>Certificate of Completion included</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-1.5">
+            <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-100 space-y-1.5">
               <p className="text-xs font-semibold text-[#0B1F3A] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#4F46E5]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#23ACE0]" />
                 Included in All-Access Lifetime
               </p>
               <p className="text-xs text-slate-600">
@@ -269,7 +269,7 @@ export function CourseDetailClient({ course }: { course: Course }) {
               </p>
               <Link
                 href="/membership"
-                className="inline-block text-xs font-semibold text-[#4F46E5] hover:underline pt-1"
+                className="inline-block text-xs font-semibold text-[#23ACE0] hover:underline pt-1"
               >
                 View Membership Levels →
               </Link>

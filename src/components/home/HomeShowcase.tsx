@@ -68,7 +68,7 @@ export function HomeShowcase() {
       <section className="relative w-full overflow-hidden bg-[#0B1F3A] text-white border-b border-slate-200 min-h-[540px] sm:min-h-[600px] flex items-center">
         {/* Full-Bleed Background Cover Image */}
         <Image
-          src="/images/hero-platform.jpg"
+          src="/images/hero-student.jpg"
           alt="Palabra HCDI Digital Store and e-Learning Platform"
           fill
           priority
@@ -84,10 +84,9 @@ export function HomeShowcase() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/20 backdrop-blur-xs text-indigo-200 text-xs font-semibold tracking-wide"
+             
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
-              PALABRA HCDI · GROWTH IS THE ONLY CONSTANT
+           
             </motion.div>
 
             <div className="space-y-4">
@@ -104,7 +103,7 @@ export function HomeShowcase() {
                   initial={{ opacity: 0, y: 22 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-                  className="text-indigo-300 block"
+                  className="text-sky-300 block"
                 >
                   Launch Digital Assets.
                 </motion.span>
@@ -130,7 +129,7 @@ export function HomeShowcase() {
             >
               <Link
                 href="/digital-store"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold shadow-lg transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold shadow-lg transition-colors"
               >
                 <Package className="w-4 h-4" />
                 Explore Digital Store
@@ -152,13 +151,13 @@ export function HomeShowcase() {
             >
               <Link
                 href="/membership"
-                className="inline-flex items-center gap-1.5 text-white font-semibold hover:text-indigo-200 transition-colors"
+                className="inline-flex items-center gap-1.5 text-white font-semibold hover:text-sky-200 transition-colors"
               >
                 Lifetime All-Access Pass ($97)
-                <ArrowRight className="w-3.5 h-3.5 text-indigo-300" />
+                <ArrowRight className="w-3.5 h-3.5 text-sky-300" />
               </Link>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-indigo-300" />
+                <ShieldCheck className="w-4 h-4 text-sky-300" />
                 30-Day Money-Back Guarantee
               </span>
             </motion.div>
@@ -218,7 +217,7 @@ export function HomeShowcase() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-slate-200">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#4F46E5]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#23ACE0]">
               Who We Are
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1F3A]">
@@ -237,14 +236,14 @@ export function HomeShowcase() {
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
                 href="/membership"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:text-[#4338CA]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#23ACE0] hover:text-[#1B93C2]"
               >
                 Explore Our Memberships
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3A] hover:text-[#4F46E5]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3A] hover:text-[#23ACE0]"
               >
                 Contact Our Team
                 <ArrowRight className="w-4 h-4" />
@@ -254,7 +253,7 @@ export function HomeShowcase() {
 
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0]">
                 01 · Human Capital
               </p>
               <h3 className="font-bold text-sm text-[#0B1F3A]">
@@ -267,7 +266,7 @@ export function HomeShowcase() {
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0]">
                 02 · Digital Commerce
               </p>
               <h3 className="font-bold text-sm text-[#0B1F3A]">
@@ -280,7 +279,7 @@ export function HomeShowcase() {
             </div>
 
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0]">
                 03 · Accessibility
               </p>
               <h3 className="font-bold text-sm text-[#0B1F3A]">
@@ -293,7 +292,7 @@ export function HomeShowcase() {
             </div>
 
             <div className="p-5 rounded-2xl bg-[#0B1F3A] text-white space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
                 04 · Partnership
               </p>
               <h3 className="font-bold text-sm">
@@ -312,7 +311,7 @@ export function HomeShowcase() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#4F46E5]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#23ACE0]">
               Digital Store
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1F3A]">
@@ -325,7 +324,7 @@ export function HomeShowcase() {
           </div>
           <Link
             href="/digital-store"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:text-[#4338CA] shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#23ACE0] hover:text-[#1B93C2] shrink-0"
           >
             View All Products
             <ArrowRight className="w-4 h-4" />
@@ -375,7 +374,7 @@ export function HomeShowcase() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#4F46E5]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#23ACE0]">
                 e-Learning Academy
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1F3A]">
@@ -388,7 +387,7 @@ export function HomeShowcase() {
             </div>
             <Link
               href="/e-learning"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:text-[#4338CA] shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#23ACE0] hover:text-[#1B93C2] shrink-0"
             >
               View All Courses
               <ArrowRight className="w-4 h-4" />
@@ -417,7 +416,7 @@ export function HomeShowcase() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="bg-[#0B1F3A] rounded-3xl p-8 sm:p-12 text-white">
           <div className="max-w-2xl mb-10 space-y-2">
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-indigo-300">
+            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-sky-300">
               Lifetime Membership
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
@@ -435,7 +434,7 @@ export function HomeShowcase() {
                 key={tier.id}
                 className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
                   tier.highlighted
-                    ? "bg-white text-[#0B1F3A] border-indigo-300"
+                    ? "bg-white text-[#0B1F3A] border-sky-300"
                     : "bg-white/6 text-white border-white/15"
                 }`}
               >
@@ -443,7 +442,7 @@ export function HomeShowcase() {
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <h3 className="text-lg font-bold">{tier.name}</h3>
                     {tier.badge && (
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#4F46E5] text-white">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#23ACE0] text-white">
                         {tier.badge}
                       </span>
                     )}
@@ -471,8 +470,8 @@ export function HomeShowcase() {
                         <Check
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
                             tier.highlighted
-                              ? "text-[#4F46E5]"
-                              : "text-indigo-300"
+                              ? "text-[#23ACE0]"
+                              : "text-sky-300"
                           }`}
                         />
                         <span>{feat}</span>
@@ -485,7 +484,7 @@ export function HomeShowcase() {
                   href="/membership"
                   className={`w-full py-3 px-4 rounded-xl text-center text-sm font-semibold transition-colors ${
                     tier.highlighted
-                      ? "bg-[#4F46E5] hover:bg-[#4338CA] text-white"
+                      ? "bg-[#23ACE0] hover:bg-[#1B93C2] text-white"
                       : "bg-white text-[#0B1F3A] hover:bg-slate-100"
                   }`}
                 >
@@ -501,7 +500,7 @@ export function HomeShowcase() {
       <section className="border-t border-slate-200 bg-slate-50/70 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5] mb-1.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0] mb-1.5">
               Student &amp; Member Feedback
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
@@ -516,7 +515,7 @@ export function HomeShowcase() {
                 className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between"
               >
                 <div>
-                  <Quote className="w-6 h-6 text-indigo-200 mb-4" />
+                  <Quote className="w-6 h-6 text-sky-200 mb-4" />
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
                     &ldquo;{item.quote}&rdquo;
                   </p>

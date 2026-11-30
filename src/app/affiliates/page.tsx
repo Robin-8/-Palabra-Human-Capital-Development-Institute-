@@ -74,7 +74,7 @@ export default function AffiliatesPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4F46E5] text-white text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#23ACE0] text-white text-xs font-semibold">
                 50% Commission Partner Program
               </span>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
@@ -101,7 +101,7 @@ export default function AffiliatesPage() {
                   <span className="text-xs font-semibold text-[#0B1F3A]">
                     Partner Commission Rate
                   </span>
-                  <span className="text-lg font-bold text-[#4F46E5]">
+                  <span className="text-lg font-bold text-[#23ACE0]">
                     50% Per Sale
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export default function AffiliatesPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#23ACE0] text-white flex items-center justify-center">
               <UserPlus className="w-5 h-5" />
             </div>
             <h2 className="font-bold text-[#0B1F3A]">1. Become an Affiliate</h2>
@@ -137,7 +137,7 @@ export default function AffiliatesPage() {
           </div>
 
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#4F46E5] text-white flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#23ACE0] text-white flex items-center justify-center">
               <DollarSign className="w-5 h-5" />
             </div>
             <h2 className="font-bold text-[#0B1F3A]">3. Get Paid 50%</h2>
@@ -182,8 +182,8 @@ export default function AffiliatesPage() {
             </div>
 
             {submitted ? (
-              <div className="p-5 rounded-xl bg-white border border-indigo-200 space-y-2 text-center">
-                <CheckCircle2 className="w-7 h-7 text-[#4F46E5] mx-auto" />
+              <div className="p-5 rounded-xl bg-white border border-sky-200 space-y-2 text-center">
+                <CheckCircle2 className="w-7 h-7 text-[#23ACE0] mx-auto" />
                 <p className="font-semibold text-sm text-[#0B1F3A]">
                   {mode === "join"
                     ? "Affiliate Application Received"
@@ -204,7 +204,7 @@ export default function AffiliatesPage() {
                       type="text"
                       required
                       placeholder="Alex Rivera"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                     />
                   </div>
                 )}
@@ -218,7 +218,7 @@ export default function AffiliatesPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                   />
                 </div>
                 {mode === "login" && (
@@ -230,13 +230,13 @@ export default function AffiliatesPage() {
                       type="password"
                       required
                       placeholder="••••••••"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                     />
                   </div>
                 )}
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
                   {mode === "join"
                     ? "Apply for 50% Commissions"
@@ -246,7 +246,7 @@ export default function AffiliatesPage() {
             )}
 
             <div className="pt-4 border-t border-slate-200 flex items-center gap-2 text-xs text-slate-500">
-              <Mail className="w-4 h-4 text-[#4F46E5]" />
+              <Mail className="w-4 h-4 text-[#23ACE0]" />
               <span>Affiliate support: support@palabrahcdi.com</span>
             </div>
           </div>

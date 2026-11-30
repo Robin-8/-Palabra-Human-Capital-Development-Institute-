@@ -65,7 +65,7 @@ export function CartDrawer() {
             {/* Header */}
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="w-5 h-5 text-[#4F46E5]" />
+                <ShoppingBag className="w-5 h-5 text-[#23ACE0]" />
                 <h2 className="font-semibold text-[#0B1F3A] text-base">
                   Your Cart
                 </h2>
@@ -83,7 +83,7 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {checkoutDone ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-10 space-y-4">
-                  <div className="w-14 h-14 rounded-full bg-indigo-50 text-[#4F46E5] flex items-center justify-center">
+                  <div className="w-14 h-14 rounded-full bg-sky-50 text-[#23ACE0] flex items-center justify-center">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <div className="space-y-1.5">
@@ -98,7 +98,7 @@ export function CartDrawer() {
                   <Link
                     href="/dashboard"
                     onClick={handleClose}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-medium transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-medium transition-colors"
                   >
                     Go to Member Dashboard
                     <ArrowRight className="w-4 h-4" />
@@ -143,7 +143,7 @@ export function CartDrawer() {
                       className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex items-start justify-between gap-3"
                     >
                       <div className="space-y-1 min-w-0">
-                        <span className="inline-block text-[11px] font-medium text-[#4F46E5] bg-indigo-50 px-2 py-0.5 rounded-full">
+                        <span className="inline-block text-[11px] font-medium text-[#23ACE0] bg-sky-50 px-2 py-0.5 rounded-full">
                           {item.type}
                         </span>
                         <h3 className="font-medium text-sm text-[#0B1F3A] truncate">
@@ -187,8 +187,8 @@ export function CartDrawer() {
                   ))}
 
                   {/* Subtle Membership Upsell */}
-                  <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#4F46E5] shrink-0 mt-0.5" />
+                  <div className="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100 flex items-start gap-2.5">
+                    <Sparkles className="w-4 h-4 text-[#23ACE0] shrink-0 mt-0.5" />
                     <div className="text-xs text-slate-700 leading-relaxed">
                       <span className="font-semibold text-[#0B1F3A]">
                         Save with Lifetime Access:
@@ -198,7 +198,7 @@ export function CartDrawer() {
                       <Link
                         href="/membership"
                         onClick={handleClose}
-                        className="text-[#4F46E5] font-semibold hover:underline"
+                        className="text-[#23ACE0] font-semibold hover:underline"
                       >
                         Compare plans
                       </Link>
@@ -219,7 +219,7 @@ export function CartDrawer() {
                 </div>
                 <button
                   onClick={handleCheckout}
-                  className="w-full py-3 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 px-4 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   Complete Prototype Checkout
                   <ArrowRight className="w-4 h-4" />

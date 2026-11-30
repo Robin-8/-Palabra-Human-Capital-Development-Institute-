@@ -5,8 +5,8 @@
   --foreground: #0b1f3a;
   --navy: #0b1f3a;
   --navy-light: #132d52;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
+  --accent: #23ACE0;
+  --accent-hover: #1B93C2;
   --surface: #f8fafc;
   --border: #e2e8f0;
   --muted: #64748b;
@@ -20,7 +20,7 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-surface: var(--surface);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -32,6 +32,17 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
 }

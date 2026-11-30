@@ -7,6 +7,7 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
+import { COURSES, Course } from "@/data/catalog";
 
 export interface CartItem {
   id: string;
@@ -34,6 +35,10 @@ interface StoreContextValue {
   setIsSearchOpen: (open: boolean) => void;
   toastMessage: string | null;
   showToast: (message: string) => void;
+  courses: Course[];
+  addCourse: (course: Omit<Course, "id" | "slug" | "rating" | "studentsCount" | "instructor" | "modules" | "certificateIncluded">) => void;
+  updateCourse: (id: string, updates: Partial<Course>) => void;
+  deleteCourse: (id: string) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
@@ -53,6 +58,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [wishlistIds, setWishlistIds] = useState<string[]>(["c-1", "dp-6"]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [courses, setCourses] = useState<Course[]>(COURSES);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -99,22 +105,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const toggleWishlist = useCallback(
     (id: string, title?: string) => {
-      setWishlistIds((prev) => {
-        const exists = prev.includes(id);
-        if (exists) {
-          showToast(
-            title ? `Removed "${title}" from wishlist` : "Removed from wishlist"
-          );
-          return prev.filter((item) => item !== id);
-        } else {
-          showToast(
-            title ? `Saved "${title}" to wishlist` : "Saved to wishlist"
-          );
-          return [...prev, id];
-        }
-      });
+      const exists = wishlistIds.includes(id);
+      setWishlistIds((prev) =>
+        exists ? prev.filter((item) => item !== id) : [...prev, id]
+      );
+      if (exists) {
+        showToast(
+          title ? `Removed "${title}" from wishlist` : "Removed from wishlist"
+        );
+      } else {
+        showToast(
+          title ? `Saved "${title}" to wishlist` : "Saved to wishlist"
+        );
+      }
     },
-    [showToast]
+    [wishlistIds, showToast]
   );
 
   const isInWishlist = useCallback(
@@ -130,6 +135,66 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const cartTotal = useMemo(
     () => cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
     [cartItems]
+  );
+
+  const addCourse = useCallback(
+    (
+      newCourse: Omit<
+        Course,
+        | "id"
+        | "slug"
+        | "rating"
+        | "studentsCount"
+        | "instructor"
+        | "modules"
+        | "certificateIncluded"
+      >
+    ) => {
+      const id = `c-${Date.now()}`;
+      const slug = newCourse.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      const created: Course = {
+        ...newCourse,
+        id,
+        slug: slug || id,
+        rating: 5.0,
+        studentsCount: 1,
+        instructor: "Palabra HCDI Faculty",
+        certificateIncluded: true,
+        modules: [
+          {
+            title: "Module 1: Foundations & Setup",
+            lessons: ["Introduction & Overview", "Core Implementation Steps"],
+          },
+        ],
+      };
+      setCourses((prev) => [created, ...prev]);
+      showToast(`Added course "${created.title}"`);
+    },
+    [showToast]
+  );
+
+  const updateCourse = useCallback(
+    (id: string, updates: Partial<Course>) => {
+      setCourses((prev) =>
+        prev.map((c) => (c.id === id ? { ...c, ...updates } : c))
+      );
+      showToast("Course updated");
+    },
+    [showToast]
+  );
+
+  const deleteCourse = useCallback(
+    (id: string) => {
+      const target = courses.find((c) => c.id === id);
+      setCourses((prev) => prev.filter((c) => c.id !== id));
+      showToast(
+        target ? `Deleted course "${target.title}"` : "Course deleted"
+      );
+    },
+    [courses, showToast]
   );
 
   return (
@@ -151,6 +216,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setIsSearchOpen,
         toastMessage,
         showToast,
+        courses,
+        addCourse,
+        updateCourse,
+        deleteCourse,
       }}
     >
       {children}

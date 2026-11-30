@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   ArrowRight,
 } from "lucide-react";
-import { COURSES, Course } from "@/data/catalog";
+import { Course } from "@/data/catalog";
 import { CourseCard } from "@/components/cards/CourseCard";
 import { useStore } from "@/context/StoreContext";
 
@@ -31,7 +31,7 @@ const LEVELS: ("All Levels" | Course["level"])[] = [
 ];
 
 export default function ELearningPage() {
-  const { showToast } = useStore();
+  const { showToast, courses } = useStore();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<
     "All" | Course["category"]
@@ -44,7 +44,7 @@ export default function ELearningPage() {
 
   const filteredCourses = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return COURSES.filter((course) => {
+    return courses.filter((course) => {
       const matchesCategory =
         selectedCategory === "All" || course.category === selectedCategory;
       const matchesLevel =
@@ -56,7 +56,7 @@ export default function ELearningPage() {
         course.category.toLowerCase().includes(q);
       return matchesCategory && matchesLevel && matchesQuery;
     });
-  }, [search, selectedCategory, selectedLevel]);
+  }, [courses, search, selectedCategory, selectedLevel]);
 
   const handleInstructorSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,7 +80,7 @@ export default function ELearningPage() {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0]">
                 Palabra HCDI Online Academy
               </p>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">
@@ -95,15 +95,15 @@ export default function ELearningPage() {
 
             <div className="flex flex-wrap gap-3 text-xs font-medium text-slate-600">
               <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <BookOpen className="w-4 h-4 text-[#4F46E5]" />
+                <BookOpen className="w-4 h-4 text-[#23ACE0]" />
                 250+ Video Courses
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <Award className="w-4 h-4 text-[#4F46E5]" />
+                <Award className="w-4 h-4 text-[#23ACE0]" />
                 Certificates Included
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <Users className="w-4 h-4 text-[#4F46E5]" />
+                <Users className="w-4 h-4 text-[#23ACE0]" />
                 2,800+ Lessons
               </span>
             </div>
@@ -121,7 +121,7 @@ export default function ELearningPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search courses (e.g., SEO, Facebook, Email)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
             />
           </div>
 
@@ -133,7 +133,7 @@ export default function ELearningPage() {
               )
             }
             aria-label="Filter by difficulty level"
-            className="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5] self-start"
+            className="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0] self-start"
           >
             {LEVELS.map((lvl) => (
               <option key={lvl} value={lvl}>
@@ -151,7 +151,7 @@ export default function ELearningPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#4F46E5] text-white"
+                  ? "bg-[#23ACE0] text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#0B1F3A]"
               }`}
             >
@@ -193,7 +193,7 @@ export default function ELearningPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="bg-[#0B1F3A] text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-xl space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-300">
               <GraduationCap className="w-4 h-4" />
               Teach With Palabra HCDI
             </span>
@@ -209,7 +209,7 @@ export default function ELearningPage() {
 
           {instructorApplied ? (
             <div className="bg-white/10 border border-white/15 rounded-2xl px-6 py-4 flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-indigo-300 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-sky-300 shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-white">
                   Application Received
@@ -234,7 +234,7 @@ export default function ELearningPage() {
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
               >
                 Start Teaching Today
                 <ArrowRight className="w-4 h-4" />

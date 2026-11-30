@@ -75,7 +75,7 @@ export default function ContactPage() {
             team at{" "}
             <a
               href="mailto:support@palabrahcdi.com"
-              className="text-[#4F46E5] font-medium hover:underline"
+              className="text-[#23ACE0] font-medium hover:underline"
             >
               support@palabrahcdi.com
             </a>
@@ -123,7 +123,7 @@ export default function ContactPage() {
           <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
             {submitted ? (
               <div className="py-12 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-indigo-50 text-[#4F46E5] flex items-center justify-center mx-auto">
+                <div className="w-14 h-14 rounded-full bg-sky-50 text-[#23ACE0] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-bold text-[#0B1F3A]">
@@ -147,7 +147,7 @@ export default function ContactPage() {
                     Send Us a Message
                   </h2>
                   <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                    <Mail className="w-3.5 h-3.5 text-[#4F46E5]" />
+                    <Mail className="w-3.5 h-3.5 text-[#23ACE0]" />
                     24h response
                   </span>
                 </div>
@@ -161,7 +161,7 @@ export default function ContactPage() {
                       type="text"
                       required
                       placeholder="Jordan"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                     />
                   </div>
                   <div>
@@ -172,7 +172,7 @@ export default function ContactPage() {
                       type="text"
                       required
                       placeholder="Ellis"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                     />
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export default function ContactPage() {
                     type="email"
                     required
                     placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                   />
                 </div>
 
@@ -197,7 +197,7 @@ export default function ContactPage() {
                     type="text"
                     required
                     placeholder="Question about Lifetime Membership"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                   />
                 </div>
 
@@ -209,20 +209,20 @@ export default function ContactPage() {
                     required
                     rows={4}
                     placeholder="How can we help you?"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-3 px-5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   Submit Message
                 </button>
 
                 <div className="flex items-center justify-center gap-1.5 text-xs text-slate-500 pt-1">
-                  <ShieldCheck className="w-4 h-4 text-[#4F46E5]" />
+                  <ShieldCheck className="w-4 h-4 text-[#23ACE0]" />
                   <span>30-Day Money-Back Guarantee Support</span>
                 </div>
               </form>

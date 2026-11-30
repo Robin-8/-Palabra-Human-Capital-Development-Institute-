@@ -49,7 +49,7 @@ export default function FreeAcademiesPage() {
           </nav>
 
           <div className="max-w-3xl space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[#4F46E5] text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-100 text-[#23ACE0] text-xs font-semibold">
               <Gift className="w-3.5 h-3.5" />
               100% Free Training Access
             </span>
@@ -68,9 +68,9 @@ export default function FreeAcademiesPage() {
       {/* Academies Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {enrolledIds.length > 0 && (
-          <div className="mb-8 p-5 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mb-8 p-5 rounded-2xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Sparkles className="w-5 h-5 text-[#4F46E5] shrink-0" />
+              <Sparkles className="w-5 h-5 text-[#23ACE0] shrink-0" />
               <div>
                 <p className="text-sm font-bold text-[#0B1F3A]">
                   All 6 Free Academies Unlocked in Your Account
@@ -83,7 +83,7 @@ export default function FreeAcademiesPage() {
             </div>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#23ACE0] text-white text-xs font-semibold whitespace-nowrap self-start sm:self-auto"
             >
               Open Dashboard
               <ArrowRight className="w-3.5 h-3.5" />
@@ -97,7 +97,7 @@ export default function FreeAcademiesPage() {
             return (
               <div
                 key={academy.id}
-                className="group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-indigo-200 hover:shadow-lg transition-all"
+                className="group bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-sky-200 hover:shadow-lg transition-all"
               >
                 <div>
                   <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-100">
@@ -129,11 +129,11 @@ export default function FreeAcademiesPage() {
 
                     <div className="flex items-center gap-4 text-xs text-slate-500">
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#4F46E5]" />
+                        <Clock className="w-3.5 h-3.5 text-[#23ACE0]" />
                         {academy.duration}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5 text-[#4F46E5]" />
+                        <BookOpen className="w-3.5 h-3.5 text-[#23ACE0]" />
                         {academy.lessons} lessons
                       </span>
                     </div>
@@ -144,7 +144,7 @@ export default function FreeAcademiesPage() {
                   {unlocked ? (
                     <Link
                       href="/dashboard"
-                      className="w-full py-2.5 px-4 rounded-xl bg-indigo-50 text-[#4F46E5] border border-indigo-200 text-xs font-semibold flex items-center justify-center gap-2"
+                      className="w-full py-2.5 px-4 rounded-xl bg-sky-50 text-[#23ACE0] border border-sky-200 text-xs font-semibold flex items-center justify-center gap-2"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       Unlocked — Go to Dashboard
@@ -152,7 +152,7 @@ export default function FreeAcademiesPage() {
                   ) : (
                     <button
                       onClick={() => handleEnrollAll(academy.id, academy.title)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#4F46E5] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#0B1F3A] hover:bg-[#23ACE0] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       Register Free Access
                       <ArrowRight className="w-3.5 h-3.5" />

@@ -67,16 +67,14 @@ export default function DashboardPage() {
   ).length;
 
   const advanceCourse = (id: string, title: string) => {
-    setCourseProgress((prev) => {
-      const current = prev[id] ?? 0;
-      const next = Math.min(100, current + 20);
-      showToast(
-        next === 100
-          ? `Completed "${title}"! Certificate unlocked.`
-          : `Updated progress for "${title}" (${next}%)`
-      );
-      return { ...prev, [id]: next };
-    });
+    const current = courseProgress[id] ?? 0;
+    const next = Math.min(100, current + 20);
+    setCourseProgress((prev) => ({ ...prev, [id]: next }));
+    showToast(
+      next === 100
+        ? `Completed "${title}"! Certificate unlocked.`
+        : `Updated progress for "${title}" (${next}%)`
+    );
   };
 
   return (
@@ -95,8 +93,8 @@ export default function DashboardPage() {
           {/* Sidebar */}
           <aside className="lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-4 space-y-4">
             <div className="p-3.5 rounded-xl bg-[#0B1F3A] text-white space-y-1">
-              <p className="text-[11px] uppercase tracking-wider text-indigo-300 font-semibold flex items-center gap-1">
-                <Sparkles className="w-3 h-3" />
+              <p className="text-[11px] uppercase tracking-wider text-sky-300 font-semibold flex items-center gap-1">
+           
                 All-Access Lifetime
               </p>
               <p className="font-bold text-sm">{profileName}</p>
@@ -112,7 +110,7 @@ export default function DashboardPage() {
                     onClick={() => setActiveTab(item.key)}
                     className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                       active
-                        ? "bg-indigo-50 text-[#4F46E5]"
+                        ? "bg-sky-50 text-[#23ACE0]"
                         : "text-slate-600 hover:bg-slate-50 hover:text-[#0B1F3A]"
                     }`}
                   >
@@ -121,6 +119,13 @@ export default function DashboardPage() {
                   </button>
                 );
               })}
+              <Link
+                href="/admin"
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-[#23ACE0] transition-colors mt-2 border-t border-slate-100 pt-3"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                <span>Admin Console →</span>
+              </Link>
             </nav>
           </aside>
 
@@ -138,7 +143,7 @@ export default function DashboardPage() {
                   </div>
                   <div className="bg-white rounded-2xl border border-slate-200 p-5">
                     <p className="text-xs text-slate-500">Completed</p>
-                    <p className="text-2xl font-bold text-[#4F46E5] mt-1">
+                    <p className="text-2xl font-bold text-[#23ACE0] mt-1">
                       {completedCount}
                     </p>
                   </div>
@@ -164,7 +169,7 @@ export default function DashboardPage() {
                     </h2>
                     <button
                       onClick={() => setActiveTab("courses")}
-                      className="text-xs font-semibold text-[#4F46E5] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#23ACE0] hover:underline cursor-pointer"
                     >
                       View All →
                     </button>
@@ -182,24 +187,24 @@ export default function DashboardPage() {
                             <div className="flex items-center justify-between gap-2">
                               <Link
                                 href={`/e-learning/${course.slug}`}
-                                className="font-semibold text-sm text-[#0B1F3A] hover:text-[#4F46E5]"
+                                className="font-semibold text-sm text-[#0B1F3A] hover:text-[#23ACE0]"
                               >
                                 {course.title}
                               </Link>
-                              <span className="text-xs font-semibold text-[#4F46E5]">
+                              <span className="text-xs font-semibold text-[#23ACE0]">
                                 {pct}%
                               </span>
                             </div>
                             <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                               <div
-                                className="h-full bg-[#4F46E5] rounded-full transition-all duration-300"
+                                className="h-full bg-[#23ACE0] rounded-full transition-all duration-300"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
                           </div>
                           <button
                             onClick={() => advanceCourse(course.id, course.title)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#4F46E5] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#23ACE0] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
                           >
                             <PlayCircle className="w-3.5 h-3.5" />
                             {pct === 100 ? "Completed" : "Continue Lesson"}
@@ -229,11 +234,11 @@ export default function DashboardPage() {
                           <div className="flex items-center justify-between">
                             <Link
                               href={`/e-learning/${course.slug}`}
-                              className="font-semibold text-sm text-[#0B1F3A] hover:text-[#4F46E5]"
+                              className="font-semibold text-sm text-[#0B1F3A] hover:text-[#23ACE0]"
                             >
                               {course.title}
                             </Link>
-                            <span className="text-xs font-semibold text-[#4F46E5]">
+                            <span className="text-xs font-semibold text-[#23ACE0]">
                               {pct}%
                             </span>
                           </div>
@@ -242,14 +247,14 @@ export default function DashboardPage() {
                           </p>
                           <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                             <div
-                              className="h-full bg-[#4F46E5] rounded-full transition-all duration-300"
+                              className="h-full bg-[#23ACE0] rounded-full transition-all duration-300"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
                         </div>
                         <button
                           onClick={() => advanceCourse(course.id, course.title)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
                         >
                           {pct === 100 ? (
                             <>
@@ -287,7 +292,7 @@ export default function DashboardPage() {
                         </p>
                         <p className="text-xs text-slate-500">
                           {item.format} · {item.fileSize} ·{" "}
-                          <span className="text-[#4F46E5] font-medium">
+                          <span className="text-[#23ACE0] font-medium">
                             {item.license}
                           </span>
                         </p>
@@ -296,7 +301,7 @@ export default function DashboardPage() {
                         onClick={() =>
                           showToast(`Starting download: ${item.title}`)
                         }
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#4F46E5] hover:text-[#4F46E5] text-xs font-semibold text-[#0B1F3A] transition-colors self-start sm:self-auto cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-[#23ACE0] hover:text-[#23ACE0] text-xs font-semibold text-[#0B1F3A] transition-colors self-start sm:self-auto cursor-pointer"
                       >
                         <FileDown className="w-3.5 h-3.5" />
                         Download Pack
@@ -326,7 +331,7 @@ export default function DashboardPage() {
                           key={course.id}
                           className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3"
                         >
-                          <div className="flex items-center gap-2 text-[#4F46E5]">
+                          <div className="flex items-center gap-2 text-[#23ACE0]">
                             <Award className="w-5 h-5" />
                             <span className="text-xs font-semibold uppercase tracking-wider">
                               Certificate of Completion
@@ -340,7 +345,7 @@ export default function DashboardPage() {
                           </p>
                           <button
                             onClick={() => setPreviewCert(course.title)}
-                            className="px-3.5 py-2 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#4F46E5] transition-colors cursor-pointer"
+                            className="px-3.5 py-2 rounded-lg bg-[#0B1F3A] text-white text-xs font-semibold hover:bg-[#23ACE0] transition-colors cursor-pointer"
                           >
                             Preview Certificate
                           </button>
@@ -371,7 +376,7 @@ export default function DashboardPage() {
                       type="text"
                       value={profileName}
                       onChange={(e) => setProfileName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                     />
                   </div>
                   <div>
@@ -382,12 +387,12 @@ export default function DashboardPage() {
                       type="email"
                       value={profileEmail}
                       onChange={(e) => setProfileEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     Save Changes
                   </button>
@@ -409,7 +414,7 @@ export default function DashboardPage() {
             >
               <X className="w-5 h-5" />
             </button>
-            <Award className="w-10 h-10 text-[#4F46E5] mx-auto" />
+            <Award className="w-10 h-10 text-[#23ACE0] mx-auto" />
             <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
               Palabra Human Capital Development Institute
             </p>
@@ -421,7 +426,7 @@ export default function DashboardPage() {
               <strong className="text-[#0B1F3A]">{profileName}</strong> has
               successfully completed
             </p>
-            <p className="text-lg font-bold text-[#4F46E5]">{previewCert}</p>
+            <p className="text-lg font-bold text-[#23ACE0]">{previewCert}</p>
             <p className="text-xs text-slate-400 pt-2">
               Issued November 2026 · Verified Prototype Credential
             </p>

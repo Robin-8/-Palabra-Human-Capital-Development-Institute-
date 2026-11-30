@@ -56,8 +56,8 @@ export default function MembershipPage() {
           </nav>
 
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[#4F46E5] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-100 text-[#23ACE0] text-xs font-semibold">
+            
               Lifetime Access · Zero Recurring Fees
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">
@@ -87,7 +87,7 @@ export default function MembershipPage() {
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <h2 className="text-xl font-bold">{tier.name}</h2>
                   {tier.badge && (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#4F46E5] text-white">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#23ACE0] text-white">
                       {tier.badge}
                     </span>
                   )}
@@ -118,8 +118,8 @@ export default function MembershipPage() {
                       <Check
                         className={`w-4 h-4 shrink-0 mt-0.5 ${
                           tier.highlighted
-                            ? "text-indigo-300"
-                            : "text-[#4F46E5]"
+                            ? "text-sky-300"
+                            : "text-[#23ACE0]"
                         }`}
                       />
                       <span>{feat}</span>
@@ -140,7 +140,7 @@ export default function MembershipPage() {
                 }
                 className={`w-full py-3.5 px-5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                   tier.highlighted
-                    ? "bg-[#4F46E5] hover:bg-[#4338CA] text-white"
+                    ? "bg-[#23ACE0] hover:bg-[#1B93C2] text-white"
                     : "bg-[#0B1F3A] hover:bg-[#132d52] text-white"
                 }`}
               >
@@ -154,7 +154,7 @@ export default function MembershipPage() {
         {/* Highlights Strip */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <HardDrive className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
+            <HardDrive className="w-5 h-5 text-[#23ACE0] shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-bold text-[#0B1F3A]">
                 120 GB Cloud Library
@@ -165,7 +165,7 @@ export default function MembershipPage() {
             </div>
           </div>
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <Award className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
+            <Award className="w-5 h-5 text-[#23ACE0] shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-bold text-[#0B1F3A]">
                 Verified Certificates
@@ -176,7 +176,7 @@ export default function MembershipPage() {
             </div>
           </div>
           <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#4F46E5] shrink-0 mt-0.5" />
+            <ShieldCheck className="w-5 h-5 text-[#23ACE0] shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-bold text-[#0B1F3A]">
                 30-Day Guarantee
@@ -194,7 +194,7 @@ export default function MembershipPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
           {/* Welcome Letter */}
           <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0]">
               Welcome Note
             </p>
             <h3 className="text-xl font-bold text-[#0B1F3A]">

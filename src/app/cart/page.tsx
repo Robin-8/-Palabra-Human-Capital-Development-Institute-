@@ -89,7 +89,7 @@ export default function CartPage() {
 
         {checkoutDone ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-10 sm:p-14 text-center max-w-2xl mx-auto space-y-5">
-            <div className="w-16 h-16 rounded-full bg-indigo-50 text-[#4F46E5] flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-full bg-sky-50 text-[#23ACE0] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-9 h-9" />
             </div>
             <div className="space-y-2">
@@ -105,7 +105,7 @@ export default function CartPage() {
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold transition-colors"
               >
                 Open Member Dashboard
                 <ArrowRight className="w-4 h-4" />
@@ -148,7 +148,7 @@ export default function CartPage() {
               </Link>
               <Link
                 href="/membership"
-                className="px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors"
+                className="px-5 py-2.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold transition-colors"
               >
                 View \$97 Lifetime Pass
               </Link>
@@ -164,7 +164,7 @@ export default function CartPage() {
                   className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5 min-w-0">
-                    <span className="inline-block text-[11px] font-semibold text-[#4F46E5] bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                    <span className="inline-block text-[11px] font-semibold text-[#23ACE0] bg-sky-50 px-2.5 py-0.5 rounded-full">
                       {item.type}
                     </span>
                     <h2 className="font-semibold text-base text-[#0B1F3A]">
@@ -220,7 +220,7 @@ export default function CartPage() {
               {/* Membership Upsell */}
               <div className="bg-[#0B1F3A] text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <Sparkles className="w-5 h-5 text-indigo-300 shrink-0 mt-0.5" />
+        
                   <div>
                     <h3 className="font-semibold text-sm">
                       Get Everything for One Lifetime Price (\$97)
@@ -233,7 +233,7 @@ export default function CartPage() {
                 </div>
                 <Link
                   href="/membership"
-                  className="px-4 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 text-center"
+                  className="px-4 py-2.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 text-center"
                 >
                   View Membership
                 </Link>
@@ -249,7 +249,7 @@ export default function CartPage() {
               {/* Coupon Form */}
               <form onSubmit={handleApplyCoupon} className="space-y-2">
                 <label className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-[#4F46E5]" />
+                  <Tag className="w-3.5 h-3.5 text-[#23ACE0]" />
                   Promo / Coupon Code
                 </label>
                 <div className="flex gap-2">
@@ -258,7 +258,7 @@ export default function CartPage() {
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="Try WELCOME90"
-                    className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                    className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
                   />
                   <button
                     type="submit"
@@ -298,14 +298,14 @@ export default function CartPage() {
 
               <button
                 onClick={handleCheckout}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 Complete Prototype Checkout
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
-                <ShieldCheck className="w-4 h-4 text-[#4F46E5]" />
+                <ShieldCheck className="w-4 h-4 text-[#23ACE0]" />
                 <span>30-Day Money-Back Guarantee</span>
               </div>
             </div>

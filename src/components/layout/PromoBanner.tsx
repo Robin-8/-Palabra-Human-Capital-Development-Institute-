@@ -10,13 +10,13 @@ export function PromoBanner() {
   if (!visible) return null;
 
   return (
-    <div className="bg-[#4F46E5] text-white text-xs sm:text-sm py-2 px-4 relative z-50">
+    <div className="bg-[#23ACE0] text-white text-xs sm:text-sm py-2 px-4 relative z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 pr-6">
-        <Sparkles className="w-3.5 h-3.5 shrink-0 text-indigo-200" />
+       
         <p className="font-medium text-center leading-snug">
           <span className="font-semibold">All-Access Lifetime Pass:</span> 750+
           Digital Products &amp; 250+ Video Courses for{" "}
-          <span className="underline decoration-indigo-200 underline-offset-2 font-semibold">
+          <span className="underline decoration-sky-200 underline-offset-2 font-semibold">
             $97 one-time
           </span>
         </p>
@@ -31,7 +31,7 @@ export function PromoBanner() {
       <button
         onClick={() => setVisible(false)}
         aria-label="Dismiss announcement"
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-100 hover:text-white p-1 rounded transition-colors cursor-pointer"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-sky-100 hover:text-white p-1 rounded transition-colors cursor-pointer"
       >
         <X className="w-3.5 h-3.5" />
       </button>

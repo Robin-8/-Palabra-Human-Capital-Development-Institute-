@@ -114,7 +114,7 @@ export default function DigitalStorePage() {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#4F46E5]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#23ACE0]">
                 Marketplace for Creative &amp; Professional Assets
               </p>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">
@@ -128,15 +128,15 @@ export default function DigitalStorePage() {
 
             <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-600">
               <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <Package className="w-4 h-4 text-[#4F46E5]" />
+                <Package className="w-4 h-4 text-[#23ACE0]" />
                 750+ Digital Products
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <DownloadCloud className="w-4 h-4 text-[#4F46E5]" />
+                <DownloadCloud className="w-4 h-4 text-[#23ACE0]" />
                 Instant Download
               </span>
               <span className="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
-                <ShieldCheck className="w-4 h-4 text-[#4F46E5]" />
+                <ShieldCheck className="w-4 h-4 text-[#23ACE0]" />
                 30-Day Money Back
               </span>
             </div>
@@ -151,13 +151,13 @@ export default function DigitalStorePage() {
                 className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                   selectedCategory === card.category
                     ? "bg-[#0B1F3A] text-white border-[#0B1F3A]"
-                    : "bg-white text-[#0B1F3A] border-slate-200 hover:border-indigo-200"
+                    : "bg-white text-[#0B1F3A] border-slate-200 hover:border-sky-200"
                 }`}
               >
                 <p
                   className={`text-xs font-medium ${
                     selectedCategory === card.category
-                      ? "text-indigo-200"
+                      ? "text-sky-200"
                       : "text-slate-500"
                   }`}
                 >
@@ -181,7 +181,7 @@ export default function DigitalStorePage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search eBooks, themes, courses..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
             />
           </div>
 
@@ -196,7 +196,7 @@ export default function DigitalStorePage() {
                   )
                 }
                 aria-label="Filter by license"
-                className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+                className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
               >
                 {LICENSES.map((lic) => (
                   <option key={lic} value={lic}>
@@ -218,7 +218,7 @@ export default function DigitalStorePage() {
                 )
               }
               aria-label="Sort products"
-              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#4F46E5]"
+              className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm text-[#0B1F3A] focus:outline-none focus:border-[#23ACE0]"
             >
               <option value="popular">Sort: Most Popular</option>
               <option value="rating">Sort: Highest Rated</option>
@@ -236,7 +236,7 @@ export default function DigitalStorePage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#4F46E5] text-white"
+                  ? "bg-[#23ACE0] text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#0B1F3A]"
               }`}
             >
@@ -272,7 +272,7 @@ export default function DigitalStorePage() {
                 <ProductCard product={product} />
                 <button
                   onClick={() => setQuickViewProduct(product)}
-                  className="mt-2 text-xs font-medium text-slate-500 hover:text-[#4F46E5] transition-colors self-end cursor-pointer"
+                  className="mt-2 text-xs font-medium text-slate-500 hover:text-[#23ACE0] transition-colors self-end cursor-pointer"
                 >
                   Quick View &amp; License Details →
                 </button>
@@ -286,8 +286,8 @@ export default function DigitalStorePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="bg-[#0B1F3A] text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-xl space-y-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-300">
+              
               First Order Offer
             </span>
             <h2 className="text-2xl font-bold">
@@ -301,7 +301,7 @@ export default function DigitalStorePage() {
 
           {subscribed ? (
             <div className="bg-white/10 border border-white/15 rounded-2xl px-6 py-4 space-y-1">
-              <p className="text-xs text-indigo-200 font-medium">
+              <p className="text-xs text-sky-200 font-medium">
                 Your 90% Off Coupon Code:
               </p>
               <p className="text-xl font-mono font-bold tracking-wider text-white">
@@ -309,7 +309,7 @@ export default function DigitalStorePage() {
               </p>
               <Link
                 href="/cart"
-                className="inline-block text-xs text-indigo-300 hover:text-white underline mt-1"
+                className="inline-block text-xs text-sky-300 hover:text-white underline mt-1"
               >
                 Apply in Cart →
               </Link>
@@ -332,7 +332,7 @@ export default function DigitalStorePage() {
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
               >
                 Get 90% Off Code
               </button>
@@ -360,7 +360,7 @@ export default function DigitalStorePage() {
             >
               <div className="flex items-start justify-between gap-4 mb-4">
                 <div>
-                  <span className="inline-block text-xs font-semibold text-[#4F46E5] bg-indigo-50 px-2.5 py-0.5 rounded-full mb-2">
+                  <span className="inline-block text-xs font-semibold text-[#23ACE0] bg-sky-50 px-2.5 py-0.5 rounded-full mb-2">
                     {quickViewProduct.category} · {quickViewProduct.license}
                   </span>
                   <h3 className="text-xl font-bold text-[#0B1F3A]">
@@ -401,7 +401,7 @@ export default function DigitalStorePage() {
                     key={h}
                     className="flex items-center gap-2 text-sm text-slate-700"
                   >
-                    <Check className="w-4 h-4 text-[#4F46E5] shrink-0" />
+                    <Check className="w-4 h-4 text-[#23ACE0] shrink-0" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -429,7 +429,7 @@ export default function DigitalStorePage() {
                     });
                     setQuickViewProduct(null);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   Add to Cart
