@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronRight,
@@ -45,13 +46,14 @@ const CATALOG_BREAKDOWN: {
   count: string;
   category: ProductCategory;
 }[] = [
-  { label: "eBooks", count: "270 Items", category: "eBooks" },
-  { label: "Video Courses", count: "330 Items", category: "Video Courses" },
-  { label: "WP & HTML Kits", count: "129 Items", category: "Web Design" },
-  { label: "Audio & Music", count: "21+ Packs", category: "Audio Courses" },
-];
+    { label: "eBooks", count: "270 Items", category: "eBooks" },
+    { label: "Video Courses", count: "330 Items", category: "Video Courses" },
+    { label: "WP & HTML Kits", count: "129 Items", category: "Web Design" },
+    { label: "Audio & Music", count: "21+ Packs", category: "Audio Courses" },
+  ];
 
 export default function DigitalStorePage() {
+  const router = useRouter();
   const { addToCart, showToast } = useStore();
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<
@@ -148,18 +150,16 @@ export default function DigitalStorePage() {
               <button
                 key={card.label}
                 onClick={() => setSelectedCategory(card.category)}
-                className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                  selectedCategory === card.category
-                    ? "bg-[#0B1F3A] text-white border-[#0B1F3A]"
-                    : "bg-white text-[#0B1F3A] border-slate-200 hover:border-sky-200"
-                }`}
+                className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${selectedCategory === card.category
+                  ? "bg-[#0B1F3A] text-white border-[#0B1F3A]"
+                  : "bg-white text-[#0B1F3A] border-slate-200 hover:border-sky-200"
+                  }`}
               >
                 <p
-                  className={`text-xs font-medium ${
-                    selectedCategory === card.category
-                      ? "text-sky-200"
-                      : "text-slate-500"
-                  }`}
+                  className={`text-xs font-medium ${selectedCategory === card.category
+                    ? "text-sky-200"
+                    : "text-slate-500"
+                    }`}
                 >
                   {card.count}
                 </p>
@@ -211,10 +211,10 @@ export default function DigitalStorePage() {
               onChange={(e) =>
                 setSortBy(
                   e.target.value as
-                    | "popular"
-                    | "price-asc"
-                    | "price-desc"
-                    | "rating"
+                  | "popular"
+                  | "price-asc"
+                  | "price-desc"
+                  | "rating"
                 )
               }
               aria-label="Sort products"
@@ -234,11 +234,10 @@ export default function DigitalStorePage() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
-                selectedCategory === cat
-                  ? "bg-[#23ACE0] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#0B1F3A]"
-              }`}
+              className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${selectedCategory === cat
+                ? "bg-[#23ACE0] text-white"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-[#0B1F3A]"
+                }`}
             >
               {cat}
             </button>
@@ -287,7 +286,7 @@ export default function DigitalStorePage() {
         <div className="bg-[#0B1F3A] text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-xl space-y-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-300">
-              
+
               First Order Offer
             </span>
             <h2 className="text-2xl font-bold">
@@ -428,6 +427,7 @@ export default function DigitalStorePage() {
                       meta: `${quickViewProduct.category} · ${quickViewProduct.license}`,
                     });
                     setQuickViewProduct(null);
+                    router.push("/cart");
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >

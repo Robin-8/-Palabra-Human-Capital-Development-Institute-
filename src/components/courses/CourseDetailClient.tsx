@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChevronRight,
   ChevronDown,
@@ -28,6 +29,7 @@ const COURSE_COVER: Record<Course["category"], string> = {
 };
 
 export function CourseDetailClient({ course }: { course: Course }) {
+  const router = useRouter();
   const { addToCart, toggleWishlist, isInWishlist } = useStore();
   const [openModuleIndex, setOpenModuleIndex] = useState<number>(0);
 
@@ -173,9 +175,8 @@ export function CourseDetailClient({ course }: { course: Course }) {
                           {mod.title}
                         </span>
                         <ChevronDown
-                          className={`w-4 h-4 text-slate-500 transition-transform ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
+                          className={`w-4 h-4 text-slate-500 transition-transform ${isOpen ? "rotate-180" : ""
+                            }`}
                         />
                       </button>
                       {isOpen && (
@@ -213,15 +214,16 @@ export function CourseDetailClient({ course }: { course: Course }) {
 
             <div className="space-y-2.5">
               <button
-                onClick={() =>
+                onClick={() => {
                   addToCart({
                     id: course.id,
                     title: course.title,
                     price: course.price,
                     type: "e-Learning Course",
                     meta: `${course.lessons} lessons · ${course.duration}`,
-                  })
-                }
+                  });
+                  router.push("/cart");
+                }}
                 className="w-full py-3 px-4 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
@@ -230,11 +232,10 @@ export function CourseDetailClient({ course }: { course: Course }) {
 
               <button
                 onClick={() => toggleWishlist(course.id, course.title)}
-                className={`w-full py-2.5 px-4 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                  wishlisted
-                    ? "border-sky-200 bg-sky-50 text-[#23ACE0]"
-                    : "border-slate-200 hover:bg-slate-50 text-[#0B1F3A]"
-                }`}
+                className={`w-full py-2.5 px-4 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${wishlisted
+                  ? "border-sky-200 bg-sky-50 text-[#23ACE0]"
+                  : "border-slate-200 hover:bg-slate-50 text-[#0B1F3A]"
+                  }`}
               >
                 <Heart
                   className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`}

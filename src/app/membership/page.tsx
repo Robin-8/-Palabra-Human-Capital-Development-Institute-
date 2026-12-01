@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChevronRight,
   ChevronDown,
@@ -39,6 +40,7 @@ const MEMBERSHIP_FAQS = [
 ];
 
 export default function MembershipPage() {
+  const router = useRouter();
   const { addToCart } = useStore();
   const [openFaq, setOpenFaq] = useState<number>(0);
 
@@ -57,7 +59,7 @@ export default function MembershipPage() {
 
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-100 text-[#23ACE0] text-xs font-semibold">
-            
+
               Lifetime Access · Zero Recurring Fees
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0B1F3A]">
@@ -77,11 +79,10 @@ export default function MembershipPage() {
           {MEMBERSHIP_TIERS.map((tier) => (
             <div
               key={tier.id}
-              className={`rounded-3xl p-8 flex flex-col justify-between border transition-shadow ${
-                tier.highlighted
-                  ? "bg-[#0B1F3A] text-white border-[#0B1F3A] shadow-xl"
-                  : "bg-white text-[#0B1F3A] border-slate-200 shadow-sm"
-              }`}
+              className={`rounded-3xl p-8 flex flex-col justify-between border transition-shadow ${tier.highlighted
+                ? "bg-[#0B1F3A] text-white border-[#0B1F3A] shadow-xl"
+                : "bg-white text-[#0B1F3A] border-slate-200 shadow-sm"
+                }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -96,18 +97,16 @@ export default function MembershipPage() {
                 <div className="flex items-baseline gap-2 mb-2">
                   <span className="text-5xl font-bold">${tier.price}</span>
                   <span
-                    className={`text-xs ${
-                      tier.highlighted ? "text-slate-300" : "text-slate-500"
-                    }`}
+                    className={`text-xs ${tier.highlighted ? "text-slate-300" : "text-slate-500"
+                      }`}
                   >
                     {tier.billing}
                   </span>
                 </div>
 
                 <p
-                  className={`text-sm leading-relaxed mb-8 ${
-                    tier.highlighted ? "text-slate-300" : "text-slate-600"
-                  }`}
+                  className={`text-sm leading-relaxed mb-8 ${tier.highlighted ? "text-slate-300" : "text-slate-600"
+                    }`}
                 >
                   {tier.description}
                 </p>
@@ -116,11 +115,10 @@ export default function MembershipPage() {
                   {tier.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-3 text-sm">
                       <Check
-                        className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          tier.highlighted
-                            ? "text-sky-300"
-                            : "text-[#23ACE0]"
-                        }`}
+                        className={`w-4 h-4 shrink-0 mt-0.5 ${tier.highlighted
+                          ? "text-sky-300"
+                          : "text-[#23ACE0]"
+                          }`}
                       />
                       <span>{feat}</span>
                     </li>
@@ -129,20 +127,20 @@ export default function MembershipPage() {
               </div>
 
               <button
-                onClick={() =>
+                onClick={() => {
                   addToCart({
                     id: tier.id,
                     title: `${tier.name} Membership`,
                     price: tier.price,
                     type: "Membership",
                     meta: tier.billing,
-                  })
-                }
-                className={`w-full py-3.5 px-5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                  tier.highlighted
-                    ? "bg-[#23ACE0] hover:bg-[#1B93C2] text-white"
-                    : "bg-[#0B1F3A] hover:bg-[#132d52] text-white"
-                }`}
+                  });
+                  router.push("/cart");
+                }}
+                className={`w-full py-3.5 px-5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${tier.highlighted
+                  ? "bg-[#23ACE0] hover:bg-[#1B93C2] text-white"
+                  : "bg-[#0B1F3A] hover:bg-[#132d52] text-white"
+                  }`}
               >
                 <ShoppingBag className="w-4 h-4" />
                 {tier.ctaText}
@@ -233,9 +231,8 @@ export default function MembershipPage() {
                       {item.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
                   {isOpen && (

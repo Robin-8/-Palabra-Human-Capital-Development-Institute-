@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Heart, ShoppingBag, Star, BookOpen, Clock, Play } from "lucide-react";
 import { Course } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
@@ -14,6 +15,7 @@ const COURSE_COVER: Record<Course["category"], string> = {
 };
 
 export function CourseCard({ course }: { course: Course }) {
+  const router = useRouter();
   const { addToCart, toggleWishlist, isInWishlist } = useStore();
   const wishlisted = isInWishlist(course.id);
 
@@ -47,11 +49,10 @@ export function CourseCard({ course }: { course: Course }) {
               aria-label={
                 wishlisted ? "Remove from wishlist" : "Save to wishlist"
               }
-              className={`p-1.5 rounded-full backdrop-blur-xs transition-colors cursor-pointer ${
-                wishlisted
+              className={`p-1.5 rounded-full backdrop-blur-xs transition-colors cursor-pointer ${wishlisted
                   ? "bg-[#23ACE0] text-white"
                   : "bg-white/90 text-slate-600 hover:text-[#23ACE0]"
-              }`}
+                }`}
             >
               <Heart
                 className={`w-3.5 h-3.5 ${wishlisted ? "fill-current" : ""}`}
@@ -114,15 +115,16 @@ export function CourseCard({ course }: { course: Course }) {
         </div>
 
         <button
-          onClick={() =>
+          onClick={() => {
             addToCart({
               id: course.id,
               title: course.title,
               price: course.price,
               type: "e-Learning Course",
               meta: `${course.lessons} lessons · ${course.duration}`,
-            })
-          }
+            });
+            router.push("/cart");
+          }}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#23ACE0] hover:bg-[#1B93C2] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
         >
           <ShoppingBag className="w-3.5 h-3.5" />

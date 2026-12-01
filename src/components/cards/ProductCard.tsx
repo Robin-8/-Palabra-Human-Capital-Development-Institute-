@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import { DigitalProduct, ProductCategory } from "@/data/catalog";
 import { useStore } from "@/context/StoreContext";
@@ -14,6 +15,7 @@ const CATEGORY_COVER: Record<ProductCategory, string> = {
 };
 
 export function ProductCard({ product }: { product: DigitalProduct }) {
+  const router = useRouter();
   const { addToCart, toggleWishlist, isInWishlist } = useStore();
   const wishlisted = isInWishlist(product.id);
 
@@ -99,15 +101,16 @@ export function ProductCard({ product }: { product: DigitalProduct }) {
         </div>
 
         <button
-          onClick={() =>
+          onClick={() => {
             addToCart({
               id: product.id,
               title: product.title,
               price: product.price,
               type: "Digital Product",
               meta: `${product.category} · ${product.license}`,
-            })
-          }
+            });
+            router.push("/cart");
+          }}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#23ACE0] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
         >
           <ShoppingBag className="w-3.5 h-3.5" />
